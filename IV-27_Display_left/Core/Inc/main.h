@@ -28,12 +28,13 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32u0xx_hal.h"
+#include "stm32u0xx_ll_usart.h"
+#include "stm32u0xx_ll_rcc.h"
 #include "stm32u0xx_ll_system.h"
 #include "stm32u0xx_ll_gpio.h"
 #include "stm32u0xx_ll_exti.h"
 #include "stm32u0xx_ll_bus.h"
 #include "stm32u0xx_ll_cortex.h"
-#include "stm32u0xx_ll_rcc.h"
 #include "stm32u0xx_ll_utils.h"
 #include "stm32u0xx_ll_pwr.h"
 #include "stm32u0xx_ll_dma.h"
@@ -94,7 +95,8 @@ void Error_Handler(void);
 #define DISP_EN_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
-
+#define ACK_Pin        LL_GPIO_PIN_6     // PB6 = USART1_TX, als ACK-Ausgang genutzt
+#define ACK_GPIO_Port  GPIOB
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

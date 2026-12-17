@@ -28,20 +28,20 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32u0xx_hal.h"
-
+#include "stm32u0xx_ll_usart.h"
+#include "stm32u0xx_ll_rcc.h"
 #include "stm32u0xx_ll_system.h"
 #include "stm32u0xx_ll_gpio.h"
 #include "stm32u0xx_ll_exti.h"
 #include "stm32u0xx_ll_bus.h"
 #include "stm32u0xx_ll_cortex.h"
-#include "stm32u0xx_ll_rcc.h"
 #include "stm32u0xx_ll_utils.h"
 #include "stm32u0xx_ll_pwr.h"
 #include "stm32u0xx_ll_dma.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#define __APP_USBX_DEVICE_H__
+//#define __APP_USBX_DEVICE_H__
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -95,6 +95,8 @@ void Error_Handler(void);
 #define Gitter_1_GPIO_Port GPIOB
 #define DISP_EN_Pin LL_GPIO_PIN_9
 #define DISP_EN_GPIO_Port GPIOA
+#define ACK_Pin LL_GPIO_PIN_7
+#define ACK_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
